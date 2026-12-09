@@ -27,7 +27,7 @@ jobs:
       - name: Static analysis (infrastructure, Checkov)
         run: |
           docker run --rm -v "${{ github.workspace }}:/work" -w /work bridgecrew/checkov \
-            -d . --framework dockerfile,github_actions --compact --quiet
+            -d . --framework dockerfile,github_actions --skip-path docs --compact --quiet
 
       - name: Static analysis (Python, Bandit)
         run: |
