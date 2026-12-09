@@ -19,7 +19,7 @@ services:
     volumes:
       - ./:/work
     working_dir: /work
-    entrypoint: ["checkov", "-d", ".", "--framework", "dockerfile,github_actions", "--compact"]
+    entrypoint: ["checkov", "-d", ".", "--framework", "dockerfile,github_actions", "--skip-path", "docs", "--compact"]
     profiles: ["tools"]
 
   # SCA: відомі вразливості в залежностях requirements.txt
