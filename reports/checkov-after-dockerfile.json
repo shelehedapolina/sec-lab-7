@@ -1,0 +1,2835 @@
+{
+    "check_type": "dockerfile",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_DOCKER_11",
+                "bc_check_id": "BC_DKR_GENERAL_9",
+                "check_name": "Ensure From Alias are unique for multistage builds.",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": null
+                },
+                "code_block": [
+                    [
+                        1,
+                        "FROM python:3.12.7-slim@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d\n"
+                    ],
+                    [
+                        2,
+                        "\n"
+                    ],
+                    [
+                        3,
+                        "WORKDIR /app\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "COPY requirements.txt .\n"
+                    ],
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ],
+                    [
+                        7,
+                        "\n"
+                    ],
+                    [
+                        8,
+                        "COPY . .\n"
+                    ],
+                    [
+                        9,
+                        "\n"
+                    ],
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ],
+                    [
+                        11,
+                        "USER app\n"
+                    ],
+                    [
+                        12,
+                        "\n"
+                    ],
+                    [
+                        13,
+                        "# checkov:skip=CKV_DOCKER_2: \u0434\u0435\u043c\u043e\u043d\u0441\u0442\u0440\u0430\u0446\u0456\u0439\u043d\u0438\u0439 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440 \u0431\u0435\u0437 \u043e\u0440\u043a\u0435\u0441\u0442\u0440\u0430\u0442\u043e\u0440\u0430;\n"
+                    ],
+                    [
+                        14,
+                        "# \u0443 \u043f\u0440\u043e\u043c\u0438\u0441\u043b\u043e\u0432\u0456\u0439 \u043f\u043e\u0441\u0442\u0430\u0432\u0446\u0456 \u0436\u0438\u0432\u0443\u0447\u0456\u0441\u0442\u044c \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u044f\u0454 \u0437\u043e\u0432\u043d\u0456\u0448\u043d\u0456\u0439 probe deployment-\n"
+                    ],
+                    [
+                        15,
+                        "# \u043c\u0430\u043d\u0456\u0444\u0435\u0441\u0442\u0443, \u0430 \u043d\u0435 HEALTHCHECK \u0432\u0441\u0435\u0440\u0435\u0434\u0438\u043d\u0456 \u043e\u0431\u0440\u0430\u0437\u0443 (\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u043e\u0432\u0430\u043d\u0435 \u043f\u0440\u0438\u0434\u0443\u0448\u0435\u043d\u043d\u044f,\n"
+                    ],
+                    [
+                        16,
+                        "# \u043d\u0435 \u0456\u0433\u043d\u043e\u0440\u0443\u0432\u0430\u043d\u043d\u044f)\n"
+                    ],
+                    [
+                        17,
+                        "CMD [\"python\", \"app.py\"]"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    1,
+                    17
+                ],
+                "resource": "Dockerfile.",
+                "evaluations": null,
+                "check_class": "checkov.dockerfile.checks.AliasIsUnique",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-from-alias-is-unique-for-multistage-builds",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV_DOCKER_7",
+                "bc_check_id": "BC_DKR_7",
+                "check_name": "Ensure the base image uses a non latest version tag",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": [
+                        {
+                            "instruction": "FROM",
+                            "startline": 0,
+                            "endline": 0,
+                            "content": "FROM python:3.12.7-slim@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d\n",
+                            "value": "python:3.12.7-slim@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d"
+                        }
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "FROM python:3.12.7-slim@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    1,
+                    1
+                ],
+                "resource": "Dockerfile.FROM",
+                "evaluations": null,
+                "check_class": "checkov.dockerfile.checks.ReferenceLatestTag",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-base-image-uses-a-non-latest-version-tag",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV_DOCKER_10",
+                "bc_check_id": "BC_DKR_GENERAL_10",
+                "check_name": "Ensure that WORKDIR values are absolute paths",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": null
+                },
+                "code_block": [
+                    [
+                        1,
+                        "FROM python:3.12.7-slim@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d\n"
+                    ],
+                    [
+                        2,
+                        "\n"
+                    ],
+                    [
+                        3,
+                        "WORKDIR /app\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "COPY requirements.txt .\n"
+                    ],
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ],
+                    [
+                        7,
+                        "\n"
+                    ],
+                    [
+                        8,
+                        "COPY . .\n"
+                    ],
+                    [
+                        9,
+                        "\n"
+                    ],
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ],
+                    [
+                        11,
+                        "USER app\n"
+                    ],
+                    [
+                        12,
+                        "\n"
+                    ],
+                    [
+                        13,
+                        "# checkov:skip=CKV_DOCKER_2: \u0434\u0435\u043c\u043e\u043d\u0441\u0442\u0440\u0430\u0446\u0456\u0439\u043d\u0438\u0439 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440 \u0431\u0435\u0437 \u043e\u0440\u043a\u0435\u0441\u0442\u0440\u0430\u0442\u043e\u0440\u0430;\n"
+                    ],
+                    [
+                        14,
+                        "# \u0443 \u043f\u0440\u043e\u043c\u0438\u0441\u043b\u043e\u0432\u0456\u0439 \u043f\u043e\u0441\u0442\u0430\u0432\u0446\u0456 \u0436\u0438\u0432\u0443\u0447\u0456\u0441\u0442\u044c \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u044f\u0454 \u0437\u043e\u0432\u043d\u0456\u0448\u043d\u0456\u0439 probe deployment-\n"
+                    ],
+                    [
+                        15,
+                        "# \u043c\u0430\u043d\u0456\u0444\u0435\u0441\u0442\u0443, \u0430 \u043d\u0435 HEALTHCHECK \u0432\u0441\u0435\u0440\u0435\u0434\u0438\u043d\u0456 \u043e\u0431\u0440\u0430\u0437\u0443 (\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u043e\u0432\u0430\u043d\u0435 \u043f\u0440\u0438\u0434\u0443\u0448\u0435\u043d\u043d\u044f,\n"
+                    ],
+                    [
+                        16,
+                        "# \u043d\u0435 \u0456\u0433\u043d\u043e\u0440\u0443\u0432\u0430\u043d\u043d\u044f)\n"
+                    ],
+                    [
+                        17,
+                        "CMD [\"python\", \"app.py\"]"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    1,
+                    17
+                ],
+                "resource": "Dockerfile.",
+                "evaluations": null,
+                "check_class": "checkov.dockerfile.checks.WorkdirIsAbsolute",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-workdir-values-are-absolute-paths",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV_DOCKER_5",
+                "bc_check_id": "BC_DKR_4",
+                "check_name": "Ensure update instructions are not use alone in the Dockerfile",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": null
+                },
+                "code_block": [
+                    [
+                        1,
+                        "FROM python:3.12.7-slim@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d\n"
+                    ],
+                    [
+                        2,
+                        "\n"
+                    ],
+                    [
+                        3,
+                        "WORKDIR /app\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "COPY requirements.txt .\n"
+                    ],
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ],
+                    [
+                        7,
+                        "\n"
+                    ],
+                    [
+                        8,
+                        "COPY . .\n"
+                    ],
+                    [
+                        9,
+                        "\n"
+                    ],
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ],
+                    [
+                        11,
+                        "USER app\n"
+                    ],
+                    [
+                        12,
+                        "\n"
+                    ],
+                    [
+                        13,
+                        "# checkov:skip=CKV_DOCKER_2: \u0434\u0435\u043c\u043e\u043d\u0441\u0442\u0440\u0430\u0446\u0456\u0439\u043d\u0438\u0439 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440 \u0431\u0435\u0437 \u043e\u0440\u043a\u0435\u0441\u0442\u0440\u0430\u0442\u043e\u0440\u0430;\n"
+                    ],
+                    [
+                        14,
+                        "# \u0443 \u043f\u0440\u043e\u043c\u0438\u0441\u043b\u043e\u0432\u0456\u0439 \u043f\u043e\u0441\u0442\u0430\u0432\u0446\u0456 \u0436\u0438\u0432\u0443\u0447\u0456\u0441\u0442\u044c \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u044f\u0454 \u0437\u043e\u0432\u043d\u0456\u0448\u043d\u0456\u0439 probe deployment-\n"
+                    ],
+                    [
+                        15,
+                        "# \u043c\u0430\u043d\u0456\u0444\u0435\u0441\u0442\u0443, \u0430 \u043d\u0435 HEALTHCHECK \u0432\u0441\u0435\u0440\u0435\u0434\u0438\u043d\u0456 \u043e\u0431\u0440\u0430\u0437\u0443 (\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u043e\u0432\u0430\u043d\u0435 \u043f\u0440\u0438\u0434\u0443\u0448\u0435\u043d\u043d\u044f,\n"
+                    ],
+                    [
+                        16,
+                        "# \u043d\u0435 \u0456\u0433\u043d\u043e\u0440\u0443\u0432\u0430\u043d\u043d\u044f)\n"
+                    ],
+                    [
+                        17,
+                        "CMD [\"python\", \"app.py\"]"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    1,
+                    17
+                ],
+                "resource": "Dockerfile.",
+                "evaluations": null,
+                "check_class": "checkov.dockerfile.checks.UpdateNotAlone",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-update-instructions-are-not-used-alone-in-the-dockerfile",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV_DOCKER_9",
+                "bc_check_id": "BC_DKR_NETWORKING_1",
+                "check_name": "Ensure that APT isn't used",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": null
+                },
+                "code_block": [
+                    [
+                        1,
+                        "FROM python:3.12.7-slim@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d\n"
+                    ],
+                    [
+                        2,
+                        "\n"
+                    ],
+                    [
+                        3,
+                        "WORKDIR /app\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "COPY requirements.txt .\n"
+                    ],
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ],
+                    [
+                        7,
+                        "\n"
+                    ],
+                    [
+                        8,
+                        "COPY . .\n"
+                    ],
+                    [
+                        9,
+                        "\n"
+                    ],
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ],
+                    [
+                        11,
+                        "USER app\n"
+                    ],
+                    [
+                        12,
+                        "\n"
+                    ],
+                    [
+                        13,
+                        "# checkov:skip=CKV_DOCKER_2: \u0434\u0435\u043c\u043e\u043d\u0441\u0442\u0440\u0430\u0446\u0456\u0439\u043d\u0438\u0439 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440 \u0431\u0435\u0437 \u043e\u0440\u043a\u0435\u0441\u0442\u0440\u0430\u0442\u043e\u0440\u0430;\n"
+                    ],
+                    [
+                        14,
+                        "# \u0443 \u043f\u0440\u043e\u043c\u0438\u0441\u043b\u043e\u0432\u0456\u0439 \u043f\u043e\u0441\u0442\u0430\u0432\u0446\u0456 \u0436\u0438\u0432\u0443\u0447\u0456\u0441\u0442\u044c \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u044f\u0454 \u0437\u043e\u0432\u043d\u0456\u0448\u043d\u0456\u0439 probe deployment-\n"
+                    ],
+                    [
+                        15,
+                        "# \u043c\u0430\u043d\u0456\u0444\u0435\u0441\u0442\u0443, \u0430 \u043d\u0435 HEALTHCHECK \u0432\u0441\u0435\u0440\u0435\u0434\u0438\u043d\u0456 \u043e\u0431\u0440\u0430\u0437\u0443 (\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u043e\u0432\u0430\u043d\u0435 \u043f\u0440\u0438\u0434\u0443\u0448\u0435\u043d\u043d\u044f,\n"
+                    ],
+                    [
+                        16,
+                        "# \u043d\u0435 \u0456\u0433\u043d\u043e\u0440\u0443\u0432\u0430\u043d\u043d\u044f)\n"
+                    ],
+                    [
+                        17,
+                        "CMD [\"python\", \"app.py\"]"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    1,
+                    17
+                ],
+                "resource": "Dockerfile.",
+                "evaluations": null,
+                "check_class": "checkov.dockerfile.checks.RunUsingAPT",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-is-not-used",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV_DOCKER_8",
+                "bc_check_id": "BC_DKR_8",
+                "check_name": "Ensure the last USER is not root",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": [
+                        {
+                            "instruction": "USER",
+                            "startline": 10,
+                            "endline": 10,
+                            "content": "USER app\n",
+                            "value": "app"
+                        }
+                    ]
+                },
+                "code_block": [
+                    [
+                        11,
+                        "USER app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    11,
+                    11
+                ],
+                "resource": "Dockerfile.USER",
+                "evaluations": null,
+                "check_class": "checkov.dockerfile.checks.RootUser",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-last-user-is-not-root",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV_DOCKER_3",
+                "bc_check_id": "BC_DKR_3",
+                "check_name": "Ensure that a user for the container has been created",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": [
+                        {
+                            "instruction": "USER",
+                            "startline": 10,
+                            "endline": 10,
+                            "content": "USER app\n",
+                            "value": "app"
+                        }
+                    ]
+                },
+                "code_block": [
+                    [
+                        11,
+                        "USER app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    11,
+                    11
+                ],
+                "resource": "Dockerfile.USER",
+                "evaluations": null,
+                "check_class": "checkov.dockerfile.checks.UserExists",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-a-user-for-the-container-has-been-created",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_1",
+                "bc_check_id": "BC_DKR_GENERAL_11",
+                "check_name": "Ensure that sudo isn't used",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_1",
+                "bc_check_id": "BC_DKR_GENERAL_11",
+                "check_name": "Ensure that sudo isn't used",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_17",
+                "bc_check_id": "BC_DKR_GENERAL_27",
+                "check_name": "Ensure that 'chpasswd' is not used to set or remove passwords",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_17",
+                "bc_check_id": "BC_DKR_GENERAL_27",
+                "check_name": "Ensure that 'chpasswd' is not used to set or remove passwords",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_5",
+                "bc_check_id": "BC_DKR_GENERAL_15",
+                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_5",
+                "bc_check_id": "BC_DKR_GENERAL_15",
+                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_10",
+                "bc_check_id": "BC_DKR_GENERAL_20",
+                "check_name": "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_10",
+                "bc_check_id": "BC_DKR_GENERAL_20",
+                "check_name": "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_6",
+                "bc_check_id": "BC_DKR_GENERAL_16",
+                "check_name": "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_6",
+                "bc_check_id": "BC_DKR_GENERAL_16",
+                "check_name": "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_2",
+                "bc_check_id": "BC_DKR_GENERAL_12",
+                "check_name": "Ensure that certificate validation isn't disabled with curl",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_2",
+                "bc_check_id": "BC_DKR_GENERAL_12",
+                "check_name": "Ensure that certificate validation isn't disabled with curl",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_15",
+                "bc_check_id": "BC_DKR_GENERAL_25",
+                "check_name": "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_15",
+                "bc_check_id": "BC_DKR_GENERAL_25",
+                "check_name": "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_12",
+                "bc_check_id": "BC_DKR_GENERAL_22",
+                "check_name": "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_12",
+                "bc_check_id": "BC_DKR_GENERAL_22",
+                "check_name": "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_7",
+                "bc_check_id": "BC_DKR_GENERAL_17",
+                "check_name": "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_7",
+                "bc_check_id": "BC_DKR_GENERAL_17",
+                "check_name": "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_4",
+                "bc_check_id": "BC_DKR_GENERAL_14",
+                "check_name": "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_4",
+                "bc_check_id": "BC_DKR_GENERAL_14",
+                "check_name": "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_9",
+                "bc_check_id": "BC_DKR_GENERAL_19",
+                "check_name": "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_9",
+                "bc_check_id": "BC_DKR_GENERAL_19",
+                "check_name": "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_11",
+                "bc_check_id": "BC_DKR_GENERAL_21",
+                "check_name": "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_11",
+                "bc_check_id": "BC_DKR_GENERAL_21",
+                "check_name": "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_8",
+                "bc_check_id": "BC_DKR_GENERAL_18",
+                "check_name": "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_8",
+                "bc_check_id": "BC_DKR_GENERAL_18",
+                "check_name": "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_16",
+                "bc_check_id": "BC_DKR_GENERAL_26",
+                "check_name": "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_16",
+                "bc_check_id": "BC_DKR_GENERAL_26",
+                "check_name": "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_14",
+                "bc_check_id": "BC_DKR_GENERAL_24",
+                "check_name": "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_14",
+                "bc_check_id": "BC_DKR_GENERAL_24",
+                "check_name": "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_13",
+                "bc_check_id": "BC_DKR_GENERAL_23",
+                "check_name": "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_13",
+                "bc_check_id": "BC_DKR_GENERAL_23",
+                "check_name": "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_3",
+                "bc_check_id": "BC_DKR_GENERAL_13",
+                "check_name": "Ensure that certificate validation isn't disabled with wget",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 5,
+                            "__endline__": 5
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 5,
+                        "__endline__": 5,
+                        "resource_type": "RUN",
+                        "hash": "4abc728bf86cac44881c57bb2feea15521038be0024ed57e7516924fe4f21498"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    6,
+                    6
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_3",
+                "bc_check_id": "BC_DKR_GENERAL_13",
+                "check_name": "Ensure that certificate validation isn't disabled with wget",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "Dockerfile",
+                        "config_": {
+                            "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                            "value": "addgroup --system app && adduser --system --ingroup app app",
+                            "__startline__": 9,
+                            "__endline__": 9
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN addgroup --system app && adduser --system --ingroup app app\n",
+                        "value": "addgroup --system app && adduser --system --ingroup app app",
+                        "__startline__": 9,
+                        "__endline__": 9,
+                        "resource_type": "RUN",
+                        "hash": "1d4cc92beb7cb67c23c0411a0308c9c09bd7038ba55595eec13fb5926687cc47"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    10,
+                    10
+                ],
+                "resource": "Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [
+            {
+                "check_id": "CKV_DOCKER_2",
+                "bc_check_id": "BC_DKR_2",
+                "check_name": "Ensure that HEALTHCHECK instructions have been added to container images",
+                "check_result": {
+                    "result": "SKIPPED",
+                    "suppress_comment": " \u0434\u0435\u043c\u043e\u043d\u0441\u0442\u0440\u0430\u0446\u0456\u0439\u043d\u0438\u0439 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440 \u0431\u0435\u0437 \u043e\u0440\u043a\u0435\u0441\u0442\u0440\u0430\u0442\u043e\u0440\u0430;",
+                    "results_configuration": null
+                },
+                "code_block": [
+                    [
+                        1,
+                        "FROM python:3.12.7-slim@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d\n"
+                    ],
+                    [
+                        2,
+                        "\n"
+                    ],
+                    [
+                        3,
+                        "WORKDIR /app\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "COPY requirements.txt .\n"
+                    ],
+                    [
+                        6,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ],
+                    [
+                        7,
+                        "\n"
+                    ],
+                    [
+                        8,
+                        "COPY . .\n"
+                    ],
+                    [
+                        9,
+                        "\n"
+                    ],
+                    [
+                        10,
+                        "RUN addgroup --system app && adduser --system --ingroup app app\n"
+                    ],
+                    [
+                        11,
+                        "USER app\n"
+                    ],
+                    [
+                        12,
+                        "\n"
+                    ],
+                    [
+                        13,
+                        "# checkov:skip=CKV_DOCKER_2: \u0434\u0435\u043c\u043e\u043d\u0441\u0442\u0440\u0430\u0446\u0456\u0439\u043d\u0438\u0439 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440 \u0431\u0435\u0437 \u043e\u0440\u043a\u0435\u0441\u0442\u0440\u0430\u0442\u043e\u0440\u0430;\n"
+                    ],
+                    [
+                        14,
+                        "# \u0443 \u043f\u0440\u043e\u043c\u0438\u0441\u043b\u043e\u0432\u0456\u0439 \u043f\u043e\u0441\u0442\u0430\u0432\u0446\u0456 \u0436\u0438\u0432\u0443\u0447\u0456\u0441\u0442\u044c \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u044f\u0454 \u0437\u043e\u0432\u043d\u0456\u0448\u043d\u0456\u0439 probe deployment-\n"
+                    ],
+                    [
+                        15,
+                        "# \u043c\u0430\u043d\u0456\u0444\u0435\u0441\u0442\u0443, \u0430 \u043d\u0435 HEALTHCHECK \u0432\u0441\u0435\u0440\u0435\u0434\u0438\u043d\u0456 \u043e\u0431\u0440\u0430\u0437\u0443 (\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u043e\u0432\u0430\u043d\u0435 \u043f\u0440\u0438\u0434\u0443\u0448\u0435\u043d\u043d\u044f,\n"
+                    ],
+                    [
+                        16,
+                        "# \u043d\u0435 \u0456\u0433\u043d\u043e\u0440\u0443\u0432\u0430\u043d\u043d\u044f)\n"
+                    ],
+                    [
+                        17,
+                        "CMD [\"python\", \"app.py\"]"
+                    ]
+                ],
+                "file_path": "Dockerfile",
+                "file_abs_path": "/work/Dockerfile",
+                "repo_file_path": "/Dockerfile",
+                "file_line_range": [
+                    1,
+                    17
+                ],
+                "resource": "Dockerfile.",
+                "evaluations": null,
+                "check_class": "checkov.dockerfile.checks.HealthcheckExists",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-healthcheck-instructions-have-been-added-to-container-images",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            }
+        ],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 41,
+        "failed": 0,
+        "skipped": 1,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

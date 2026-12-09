@@ -1,0 +1,35 @@
+name: security
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Static analysis (Dockerfile)
+        run: |
+          docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile
+
+      - name: Static analysis (infrastructure, Checkov)
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/work" -w /work bridgecrew/checkov \
+            -d . --framework dockerfile,github_actions --compact --quiet
+
+      - name: Static analysis (Python, Bandit)
+        run: |
+          pip install bandit
+          bandit -r . --severity-level high

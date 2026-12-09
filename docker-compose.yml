@@ -1,0 +1,51 @@
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+
+  # SAST на Dockerfile: стиль та безпечні практики складання образу
+  hadolint:
+    image: hadolint/hadolint
+    volumes:
+      - ./:/work
+    working_dir: /work
+    entrypoint: ["hadolint", "-f", "json", "Dockerfile"]
+    profiles: ["tools"]
+
+  # SAST/IaC-аналіз Dockerfile і конфігурації CI (GitHub Actions)
+  checkov:
+    image: bridgecrew/checkov
+    volumes:
+      - ./:/work
+    working_dir: /work
+    entrypoint: ["checkov", "-d", ".", "--framework", "dockerfile,github_actions", "--compact"]
+    profiles: ["tools"]
+
+  # SCA: відомі вразливості в залежностях requirements.txt
+  pip-audit:
+    image: python:3.12-slim
+    volumes:
+      - ./:/work
+    working_dir: /work
+    entrypoint: ["sh", "-c", "pip install -q pip-audit && pip-audit --requirement requirements.txt"]
+    profiles: ["tools"]
+
+  # Формування SBOM у форматі CycloneDX
+  sbom:
+    image: python:3.12-slim
+    volumes:
+      - ./:/work
+    working_dir: /work
+    entrypoint: ["sh", "-c", "pip install -q cyclonedx-bom && cyclonedx-py requirements -i requirements.txt -o sbom.json && cat sbom.json"]
+    profiles: ["tools"]
+
+  tests:
+    image: python:3.12-slim
+    volumes:
+      - ./:/work
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /usr/bin/docker:/usr/bin/docker:ro
+    working_dir: /work
+    entrypoint: ["sh", "-c", "pip install -q pytest checkov && pytest -v tests/test_infra_scan.py"]
+    profiles: ["tools"]

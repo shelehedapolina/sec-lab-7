@@ -1,0 +1,3045 @@
+{
+    "check_type": "github_actions",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_GHA_3",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of curl with secrets",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "runs-on": "ubuntu-latest",
+                        "steps": [
+                            {
+                                "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                "__startline__": 14,
+                                "__endline__": 16
+                            },
+                            {
+                                "uses": "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+                                "with": {
+                                    "python-version": "3.12",
+                                    "__startline__": 18,
+                                    "__endline__": 20
+                                },
+                                "__startline__": 16,
+                                "__endline__": 20
+                            },
+                            {
+                                "name": "Install dependencies",
+                                "run": "pip install -r requirements.txt",
+                                "__startline__": 20,
+                                "__endline__": 23
+                            },
+                            {
+                                "name": "Static analysis (Dockerfile)",
+                                "run": "docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n",
+                                "__startline__": 23,
+                                "__endline__": 27
+                            },
+                            {
+                                "name": "Static analysis (infrastructure, Checkov)",
+                                "run": "docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n  -d . --framework dockerfile,github_actions --compact --quiet\n",
+                                "__startline__": 27,
+                                "__endline__": 32
+                            },
+                            {
+                                "name": "Static analysis (Python, Bandit)",
+                                "run": "pip install bandit\nbandit -r . --severity-level high\n",
+                                "__startline__": 32,
+                                "__endline__": 36
+                            }
+                        ],
+                        "__startline__": 12,
+                        "__endline__": 36
+                    }
+                },
+                "code_block": [
+                    [
+                        12,
+                        "    runs-on: ubuntu-latest\n"
+                    ],
+                    [
+                        13,
+                        "    steps:\n"
+                    ],
+                    [
+                        14,
+                        "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n"
+                    ],
+                    [
+                        15,
+                        "\n"
+                    ],
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ],
+                    [
+                        18,
+                        "          python-version: \"3.12\"\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ],
+                    [
+                        22,
+                        "\n"
+                    ],
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ],
+                    [
+                        25,
+                        "          docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n"
+                    ],
+                    [
+                        26,
+                        "\n"
+                    ],
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ],
+                    [
+                        29,
+                        "          docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n"
+                    ],
+                    [
+                        30,
+                        "            -d . --framework dockerfile,github_actions --compact --quiet\n"
+                    ],
+                    [
+                        31,
+                        "\n"
+                    ],
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ],
+                    [
+                        34,
+                        "          pip install bandit\n"
+                    ],
+                    [
+                        35,
+                        "          bandit -r . --severity-level high\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    12,
+                    37
+                ],
+                "resource": "jobs(checks)",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.SuspectCurlInScript",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_4",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of netcat with IP address",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "runs-on": "ubuntu-latest",
+                        "steps": [
+                            {
+                                "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                "__startline__": 14,
+                                "__endline__": 16
+                            },
+                            {
+                                "uses": "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+                                "with": {
+                                    "python-version": "3.12",
+                                    "__startline__": 18,
+                                    "__endline__": 20
+                                },
+                                "__startline__": 16,
+                                "__endline__": 20
+                            },
+                            {
+                                "name": "Install dependencies",
+                                "run": "pip install -r requirements.txt",
+                                "__startline__": 20,
+                                "__endline__": 23
+                            },
+                            {
+                                "name": "Static analysis (Dockerfile)",
+                                "run": "docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n",
+                                "__startline__": 23,
+                                "__endline__": 27
+                            },
+                            {
+                                "name": "Static analysis (infrastructure, Checkov)",
+                                "run": "docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n  -d . --framework dockerfile,github_actions --compact --quiet\n",
+                                "__startline__": 27,
+                                "__endline__": 32
+                            },
+                            {
+                                "name": "Static analysis (Python, Bandit)",
+                                "run": "pip install bandit\nbandit -r . --severity-level high\n",
+                                "__startline__": 32,
+                                "__endline__": 36
+                            }
+                        ],
+                        "__startline__": 12,
+                        "__endline__": 36
+                    }
+                },
+                "code_block": [
+                    [
+                        12,
+                        "    runs-on: ubuntu-latest\n"
+                    ],
+                    [
+                        13,
+                        "    steps:\n"
+                    ],
+                    [
+                        14,
+                        "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n"
+                    ],
+                    [
+                        15,
+                        "\n"
+                    ],
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ],
+                    [
+                        18,
+                        "          python-version: \"3.12\"\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ],
+                    [
+                        22,
+                        "\n"
+                    ],
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ],
+                    [
+                        25,
+                        "          docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n"
+                    ],
+                    [
+                        26,
+                        "\n"
+                    ],
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ],
+                    [
+                        29,
+                        "          docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n"
+                    ],
+                    [
+                        30,
+                        "            -d . --framework dockerfile,github_actions --compact --quiet\n"
+                    ],
+                    [
+                        31,
+                        "\n"
+                    ],
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ],
+                    [
+                        34,
+                        "          pip install bandit\n"
+                    ],
+                    [
+                        35,
+                        "          bandit -r . --severity-level high\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    12,
+                    37
+                ],
+                "resource": "jobs(checks)",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ReverseShellNetcat",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_6",
+                "bc_check_id": null,
+                "check_name": "Found artifact build without evidence of cosign sbom attestation in pipeline",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "checks": {
+                            "runs-on": "ubuntu-latest",
+                            "steps": [
+                                {
+                                    "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                    "__startline__": 14,
+                                    "__endline__": 16
+                                },
+                                {
+                                    "uses": "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+                                    "with": {
+                                        "python-version": "3.12",
+                                        "__startline__": 18,
+                                        "__endline__": 20
+                                    },
+                                    "__startline__": 16,
+                                    "__endline__": 20
+                                },
+                                {
+                                    "name": "Install dependencies",
+                                    "run": "pip install -r requirements.txt",
+                                    "__startline__": 20,
+                                    "__endline__": 23
+                                },
+                                {
+                                    "name": "Static analysis (Dockerfile)",
+                                    "run": "docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n",
+                                    "__startline__": 23,
+                                    "__endline__": 27
+                                },
+                                {
+                                    "name": "Static analysis (infrastructure, Checkov)",
+                                    "run": "docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n  -d . --framework dockerfile,github_actions --compact --quiet\n",
+                                    "__startline__": 27,
+                                    "__endline__": 32
+                                },
+                                {
+                                    "name": "Static analysis (Python, Bandit)",
+                                    "run": "pip install bandit\nbandit -r . --severity-level high\n",
+                                    "__startline__": 32,
+                                    "__endline__": 36
+                                }
+                            ],
+                            "__startline__": 12,
+                            "__endline__": 36
+                        },
+                        "__startline__": 11,
+                        "__endline__": 36
+                    }
+                },
+                "code_block": [
+                    [
+                        11,
+                        "  checks:\n"
+                    ],
+                    [
+                        12,
+                        "    runs-on: ubuntu-latest\n"
+                    ],
+                    [
+                        13,
+                        "    steps:\n"
+                    ],
+                    [
+                        14,
+                        "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n"
+                    ],
+                    [
+                        15,
+                        "\n"
+                    ],
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ],
+                    [
+                        18,
+                        "          python-version: \"3.12\"\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ],
+                    [
+                        22,
+                        "\n"
+                    ],
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ],
+                    [
+                        25,
+                        "          docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n"
+                    ],
+                    [
+                        26,
+                        "\n"
+                    ],
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ],
+                    [
+                        29,
+                        "          docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n"
+                    ],
+                    [
+                        30,
+                        "            -d . --framework dockerfile,github_actions --compact --quiet\n"
+                    ],
+                    [
+                        31,
+                        "\n"
+                    ],
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ],
+                    [
+                        34,
+                        "          pip install bandit\n"
+                    ],
+                    [
+                        35,
+                        "          bandit -r . --severity-level high\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    11,
+                    37
+                ],
+                "resource": "jobs",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.CosignSBOM",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_2",
+                "bc_check_id": null,
+                "check_name": "Ensure run commands are not vulnerable to shell injection",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "runs-on": "ubuntu-latest",
+                        "steps": [
+                            {
+                                "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                "__startline__": 14,
+                                "__endline__": 16
+                            },
+                            {
+                                "uses": "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+                                "with": {
+                                    "python-version": "3.12",
+                                    "__startline__": 18,
+                                    "__endline__": 20
+                                },
+                                "__startline__": 16,
+                                "__endline__": 20
+                            },
+                            {
+                                "name": "Install dependencies",
+                                "run": "pip install -r requirements.txt",
+                                "__startline__": 20,
+                                "__endline__": 23
+                            },
+                            {
+                                "name": "Static analysis (Dockerfile)",
+                                "run": "docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n",
+                                "__startline__": 23,
+                                "__endline__": 27
+                            },
+                            {
+                                "name": "Static analysis (infrastructure, Checkov)",
+                                "run": "docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n  -d . --framework dockerfile,github_actions --compact --quiet\n",
+                                "__startline__": 27,
+                                "__endline__": 32
+                            },
+                            {
+                                "name": "Static analysis (Python, Bandit)",
+                                "run": "pip install bandit\nbandit -r . --severity-level high\n",
+                                "__startline__": 32,
+                                "__endline__": 36
+                            }
+                        ],
+                        "__startline__": 12,
+                        "__endline__": 36
+                    }
+                },
+                "code_block": [
+                    [
+                        12,
+                        "    runs-on: ubuntu-latest\n"
+                    ],
+                    [
+                        13,
+                        "    steps:\n"
+                    ],
+                    [
+                        14,
+                        "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n"
+                    ],
+                    [
+                        15,
+                        "\n"
+                    ],
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ],
+                    [
+                        18,
+                        "          python-version: \"3.12\"\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ],
+                    [
+                        22,
+                        "\n"
+                    ],
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ],
+                    [
+                        25,
+                        "          docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n"
+                    ],
+                    [
+                        26,
+                        "\n"
+                    ],
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ],
+                    [
+                        29,
+                        "          docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n"
+                    ],
+                    [
+                        30,
+                        "            -d . --framework dockerfile,github_actions --compact --quiet\n"
+                    ],
+                    [
+                        31,
+                        "\n"
+                    ],
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ],
+                    [
+                        34,
+                        "          pip install bandit\n"
+                    ],
+                    [
+                        35,
+                        "          bandit -r . --severity-level high\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    12,
+                    37
+                ],
+                "resource": "jobs(checks)",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ShellInjection",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_1",
+                "bc_check_id": null,
+                "check_name": "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "runs-on": "ubuntu-latest",
+                        "steps": [
+                            {
+                                "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                "__startline__": 14,
+                                "__endline__": 16
+                            },
+                            {
+                                "uses": "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+                                "with": {
+                                    "python-version": "3.12",
+                                    "__startline__": 18,
+                                    "__endline__": 20
+                                },
+                                "__startline__": 16,
+                                "__endline__": 20
+                            },
+                            {
+                                "name": "Install dependencies",
+                                "run": "pip install -r requirements.txt",
+                                "__startline__": 20,
+                                "__endline__": 23
+                            },
+                            {
+                                "name": "Static analysis (Dockerfile)",
+                                "run": "docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n",
+                                "__startline__": 23,
+                                "__endline__": 27
+                            },
+                            {
+                                "name": "Static analysis (infrastructure, Checkov)",
+                                "run": "docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n  -d . --framework dockerfile,github_actions --compact --quiet\n",
+                                "__startline__": 27,
+                                "__endline__": 32
+                            },
+                            {
+                                "name": "Static analysis (Python, Bandit)",
+                                "run": "pip install bandit\nbandit -r . --severity-level high\n",
+                                "__startline__": 32,
+                                "__endline__": 36
+                            }
+                        ],
+                        "__startline__": 12,
+                        "__endline__": 36
+                    }
+                },
+                "code_block": [
+                    [
+                        12,
+                        "    runs-on: ubuntu-latest\n"
+                    ],
+                    [
+                        13,
+                        "    steps:\n"
+                    ],
+                    [
+                        14,
+                        "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n"
+                    ],
+                    [
+                        15,
+                        "\n"
+                    ],
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ],
+                    [
+                        18,
+                        "          python-version: \"3.12\"\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ],
+                    [
+                        22,
+                        "\n"
+                    ],
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ],
+                    [
+                        25,
+                        "          docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n"
+                    ],
+                    [
+                        26,
+                        "\n"
+                    ],
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ],
+                    [
+                        29,
+                        "          docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n"
+                    ],
+                    [
+                        30,
+                        "            -d . --framework dockerfile,github_actions --compact --quiet\n"
+                    ],
+                    [
+                        31,
+                        "\n"
+                    ],
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ],
+                    [
+                        34,
+                        "          pip install bandit\n"
+                    ],
+                    [
+                        35,
+                        "          bandit -r . --severity-level high\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    12,
+                    37
+                ],
+                "resource": "jobs(checks)",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.AllowUnsecureCommandsOnJob",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_5",
+                "bc_check_id": null,
+                "check_name": "Found artifact build without evidence of cosign sign execution in pipeline",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "checks": {
+                            "runs-on": "ubuntu-latest",
+                            "steps": [
+                                {
+                                    "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                    "__startline__": 14,
+                                    "__endline__": 16
+                                },
+                                {
+                                    "uses": "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+                                    "with": {
+                                        "python-version": "3.12",
+                                        "__startline__": 18,
+                                        "__endline__": 20
+                                    },
+                                    "__startline__": 16,
+                                    "__endline__": 20
+                                },
+                                {
+                                    "name": "Install dependencies",
+                                    "run": "pip install -r requirements.txt",
+                                    "__startline__": 20,
+                                    "__endline__": 23
+                                },
+                                {
+                                    "name": "Static analysis (Dockerfile)",
+                                    "run": "docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n",
+                                    "__startline__": 23,
+                                    "__endline__": 27
+                                },
+                                {
+                                    "name": "Static analysis (infrastructure, Checkov)",
+                                    "run": "docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n  -d . --framework dockerfile,github_actions --compact --quiet\n",
+                                    "__startline__": 27,
+                                    "__endline__": 32
+                                },
+                                {
+                                    "name": "Static analysis (Python, Bandit)",
+                                    "run": "pip install bandit\nbandit -r . --severity-level high\n",
+                                    "__startline__": 32,
+                                    "__endline__": 36
+                                }
+                            ],
+                            "__startline__": 12,
+                            "__endline__": 36
+                        },
+                        "__startline__": 11,
+                        "__endline__": 36
+                    }
+                },
+                "code_block": [
+                    [
+                        11,
+                        "  checks:\n"
+                    ],
+                    [
+                        12,
+                        "    runs-on: ubuntu-latest\n"
+                    ],
+                    [
+                        13,
+                        "    steps:\n"
+                    ],
+                    [
+                        14,
+                        "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n"
+                    ],
+                    [
+                        15,
+                        "\n"
+                    ],
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ],
+                    [
+                        18,
+                        "          python-version: \"3.12\"\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ],
+                    [
+                        22,
+                        "\n"
+                    ],
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ],
+                    [
+                        25,
+                        "          docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n"
+                    ],
+                    [
+                        26,
+                        "\n"
+                    ],
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ],
+                    [
+                        29,
+                        "          docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n"
+                    ],
+                    [
+                        30,
+                        "            -d . --framework dockerfile,github_actions --compact --quiet\n"
+                    ],
+                    [
+                        31,
+                        "\n"
+                    ],
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ],
+                    [
+                        34,
+                        "          pip install bandit\n"
+                    ],
+                    [
+                        35,
+                        "          bandit -r . --severity-level high\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    11,
+                    37
+                ],
+                "resource": "jobs",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.CosignArtifacts",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_7",
+                "bc_check_id": null,
+                "check_name": "The build output cannot be affected by user parameters other than the build entry point and the top-level source location. GitHub Actions workflow_dispatch inputs MUST be empty. ",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "pull_request": {
+                            "branches": [
+                                "main"
+                            ],
+                            "__startline__": 5,
+                            "__endline__": 7
+                        },
+                        "__startline__": 4,
+                        "__endline__": 7
+                    }
+                },
+                "code_block": [
+                    [
+                        4,
+                        "  pull_request:\n"
+                    ],
+                    [
+                        5,
+                        "    branches: [main]\n"
+                    ],
+                    [
+                        6,
+                        "\n"
+                    ],
+                    [
+                        7,
+                        "permissions:\n"
+                    ],
+                    [
+                        8,
+                        "  contents: read\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    4,
+                    8
+                ],
+                "resource": "on(security)",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.EmptyWorkflowDispatch",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    ""
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_3",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of curl with secrets",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                        "__startline__": 14,
+                        "__endline__": 16
+                    }
+                },
+                "code_block": [
+                    [
+                        14,
+                        "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n"
+                    ],
+                    [
+                        15,
+                        "\n"
+                    ],
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    14,
+                    17
+                ],
+                "resource": "jobs(checks).steps[1]",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.SuspectCurlInScript",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_3",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of curl with secrets",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "uses": "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+                        "with": {
+                            "python-version": "3.12",
+                            "__startline__": 18,
+                            "__endline__": 20
+                        },
+                        "__startline__": 16,
+                        "__endline__": 20
+                    }
+                },
+                "code_block": [
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ],
+                    [
+                        18,
+                        "          python-version: \"3.12\"\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    16,
+                    21
+                ],
+                "resource": "jobs(checks).steps[2]",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.SuspectCurlInScript",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_3",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of curl with secrets",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Install dependencies",
+                        "run": "pip install -r requirements.txt",
+                        "__startline__": 20,
+                        "__endline__": 23
+                    }
+                },
+                "code_block": [
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ],
+                    [
+                        22,
+                        "\n"
+                    ],
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    20,
+                    24
+                ],
+                "resource": "jobs(checks).steps[3](Install dependencies)",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.SuspectCurlInScript",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_3",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of curl with secrets",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Static analysis (Dockerfile)",
+                        "run": "docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n",
+                        "__startline__": 23,
+                        "__endline__": 27
+                    }
+                },
+                "code_block": [
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ],
+                    [
+                        25,
+                        "          docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n"
+                    ],
+                    [
+                        26,
+                        "\n"
+                    ],
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    23,
+                    28
+                ],
+                "resource": "jobs(checks).steps[4](Static analysis (Dockerfile))",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.SuspectCurlInScript",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_3",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of curl with secrets",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Static analysis (infrastructure, Checkov)",
+                        "run": "docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n  -d . --framework dockerfile,github_actions --compact --quiet\n",
+                        "__startline__": 27,
+                        "__endline__": 32
+                    }
+                },
+                "code_block": [
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ],
+                    [
+                        29,
+                        "          docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n"
+                    ],
+                    [
+                        30,
+                        "            -d . --framework dockerfile,github_actions --compact --quiet\n"
+                    ],
+                    [
+                        31,
+                        "\n"
+                    ],
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    27,
+                    33
+                ],
+                "resource": "jobs(checks).steps[5](Static analysis (infrastructure, Checkov))",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.SuspectCurlInScript",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_3",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of curl with secrets",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Static analysis (Python, Bandit)",
+                        "run": "pip install bandit\nbandit -r . --severity-level high\n",
+                        "__startline__": 32,
+                        "__endline__": 36
+                    }
+                },
+                "code_block": [
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ],
+                    [
+                        34,
+                        "          pip install bandit\n"
+                    ],
+                    [
+                        35,
+                        "          bandit -r . --severity-level high\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    32,
+                    37
+                ],
+                "resource": "jobs(checks).steps[6](Static analysis (Python, Bandit))",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.SuspectCurlInScript",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_4",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of netcat with IP address",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                        "__startline__": 14,
+                        "__endline__": 16
+                    }
+                },
+                "code_block": [
+                    [
+                        14,
+                        "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n"
+                    ],
+                    [
+                        15,
+                        "\n"
+                    ],
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    14,
+                    17
+                ],
+                "resource": "jobs(checks).steps[1]",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ReverseShellNetcat",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_4",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of netcat with IP address",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "uses": "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+                        "with": {
+                            "python-version": "3.12",
+                            "__startline__": 18,
+                            "__endline__": 20
+                        },
+                        "__startline__": 16,
+                        "__endline__": 20
+                    }
+                },
+                "code_block": [
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ],
+                    [
+                        18,
+                        "          python-version: \"3.12\"\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    16,
+                    21
+                ],
+                "resource": "jobs(checks).steps[2]",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ReverseShellNetcat",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_4",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of netcat with IP address",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Install dependencies",
+                        "run": "pip install -r requirements.txt",
+                        "__startline__": 20,
+                        "__endline__": 23
+                    }
+                },
+                "code_block": [
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ],
+                    [
+                        22,
+                        "\n"
+                    ],
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    20,
+                    24
+                ],
+                "resource": "jobs(checks).steps[3](Install dependencies)",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ReverseShellNetcat",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_4",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of netcat with IP address",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Static analysis (Dockerfile)",
+                        "run": "docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n",
+                        "__startline__": 23,
+                        "__endline__": 27
+                    }
+                },
+                "code_block": [
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ],
+                    [
+                        25,
+                        "          docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n"
+                    ],
+                    [
+                        26,
+                        "\n"
+                    ],
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    23,
+                    28
+                ],
+                "resource": "jobs(checks).steps[4](Static analysis (Dockerfile))",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ReverseShellNetcat",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_4",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of netcat with IP address",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Static analysis (infrastructure, Checkov)",
+                        "run": "docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n  -d . --framework dockerfile,github_actions --compact --quiet\n",
+                        "__startline__": 27,
+                        "__endline__": 32
+                    }
+                },
+                "code_block": [
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ],
+                    [
+                        29,
+                        "          docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n"
+                    ],
+                    [
+                        30,
+                        "            -d . --framework dockerfile,github_actions --compact --quiet\n"
+                    ],
+                    [
+                        31,
+                        "\n"
+                    ],
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    27,
+                    33
+                ],
+                "resource": "jobs(checks).steps[5](Static analysis (infrastructure, Checkov))",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ReverseShellNetcat",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_4",
+                "bc_check_id": null,
+                "check_name": "Suspicious use of netcat with IP address",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Static analysis (Python, Bandit)",
+                        "run": "pip install bandit\nbandit -r . --severity-level high\n",
+                        "__startline__": 32,
+                        "__endline__": 36
+                    }
+                },
+                "code_block": [
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ],
+                    [
+                        34,
+                        "          pip install bandit\n"
+                    ],
+                    [
+                        35,
+                        "          bandit -r . --severity-level high\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    32,
+                    37
+                ],
+                "resource": "jobs(checks).steps[6](Static analysis (Python, Bandit))",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ReverseShellNetcat",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_2",
+                "bc_check_id": null,
+                "check_name": "Ensure run commands are not vulnerable to shell injection",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                        "__startline__": 14,
+                        "__endline__": 16
+                    }
+                },
+                "code_block": [
+                    [
+                        14,
+                        "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n"
+                    ],
+                    [
+                        15,
+                        "\n"
+                    ],
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    14,
+                    17
+                ],
+                "resource": "jobs(checks).steps[1]",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ShellInjection",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_2",
+                "bc_check_id": null,
+                "check_name": "Ensure run commands are not vulnerable to shell injection",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "uses": "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+                        "with": {
+                            "python-version": "3.12",
+                            "__startline__": 18,
+                            "__endline__": 20
+                        },
+                        "__startline__": 16,
+                        "__endline__": 20
+                    }
+                },
+                "code_block": [
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ],
+                    [
+                        18,
+                        "          python-version: \"3.12\"\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    16,
+                    21
+                ],
+                "resource": "jobs(checks).steps[2]",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ShellInjection",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_2",
+                "bc_check_id": null,
+                "check_name": "Ensure run commands are not vulnerable to shell injection",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Install dependencies",
+                        "run": "pip install -r requirements.txt",
+                        "__startline__": 20,
+                        "__endline__": 23
+                    }
+                },
+                "code_block": [
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ],
+                    [
+                        22,
+                        "\n"
+                    ],
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    20,
+                    24
+                ],
+                "resource": "jobs(checks).steps[3](Install dependencies)",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ShellInjection",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_2",
+                "bc_check_id": null,
+                "check_name": "Ensure run commands are not vulnerable to shell injection",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Static analysis (Dockerfile)",
+                        "run": "docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n",
+                        "__startline__": 23,
+                        "__endline__": 27
+                    }
+                },
+                "code_block": [
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ],
+                    [
+                        25,
+                        "          docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n"
+                    ],
+                    [
+                        26,
+                        "\n"
+                    ],
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    23,
+                    28
+                ],
+                "resource": "jobs(checks).steps[4](Static analysis (Dockerfile))",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ShellInjection",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_2",
+                "bc_check_id": null,
+                "check_name": "Ensure run commands are not vulnerable to shell injection",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Static analysis (infrastructure, Checkov)",
+                        "run": "docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n  -d . --framework dockerfile,github_actions --compact --quiet\n",
+                        "__startline__": 27,
+                        "__endline__": 32
+                    }
+                },
+                "code_block": [
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ],
+                    [
+                        29,
+                        "          docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n"
+                    ],
+                    [
+                        30,
+                        "            -d . --framework dockerfile,github_actions --compact --quiet\n"
+                    ],
+                    [
+                        31,
+                        "\n"
+                    ],
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    27,
+                    33
+                ],
+                "resource": "jobs(checks).steps[5](Static analysis (infrastructure, Checkov))",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ShellInjection",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_2",
+                "bc_check_id": null,
+                "check_name": "Ensure run commands are not vulnerable to shell injection",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Static analysis (Python, Bandit)",
+                        "run": "pip install bandit\nbandit -r . --severity-level high\n",
+                        "__startline__": 32,
+                        "__endline__": 36
+                    }
+                },
+                "code_block": [
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ],
+                    [
+                        34,
+                        "          pip install bandit\n"
+                    ],
+                    [
+                        35,
+                        "          bandit -r . --severity-level high\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    32,
+                    37
+                ],
+                "resource": "jobs(checks).steps[6](Static analysis (Python, Bandit))",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.ShellInjection",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_1",
+                "bc_check_id": null,
+                "check_name": "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                        "__startline__": 14,
+                        "__endline__": 16
+                    }
+                },
+                "code_block": [
+                    [
+                        14,
+                        "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n"
+                    ],
+                    [
+                        15,
+                        "\n"
+                    ],
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    14,
+                    17
+                ],
+                "resource": "jobs(checks).steps[1]",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.AllowUnsecureCommandsOnJob",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_1",
+                "bc_check_id": null,
+                "check_name": "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "uses": "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+                        "with": {
+                            "python-version": "3.12",
+                            "__startline__": 18,
+                            "__endline__": 20
+                        },
+                        "__startline__": 16,
+                        "__endline__": 20
+                    }
+                },
+                "code_block": [
+                    [
+                        16,
+                        "      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0\n"
+                    ],
+                    [
+                        17,
+                        "        with:\n"
+                    ],
+                    [
+                        18,
+                        "          python-version: \"3.12\"\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    16,
+                    21
+                ],
+                "resource": "jobs(checks).steps[2]",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.AllowUnsecureCommandsOnJob",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_1",
+                "bc_check_id": null,
+                "check_name": "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Install dependencies",
+                        "run": "pip install -r requirements.txt",
+                        "__startline__": 20,
+                        "__endline__": 23
+                    }
+                },
+                "code_block": [
+                    [
+                        20,
+                        "      - name: Install dependencies\n"
+                    ],
+                    [
+                        21,
+                        "        run: pip install -r requirements.txt\n"
+                    ],
+                    [
+                        22,
+                        "\n"
+                    ],
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    20,
+                    24
+                ],
+                "resource": "jobs(checks).steps[3](Install dependencies)",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.AllowUnsecureCommandsOnJob",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_1",
+                "bc_check_id": null,
+                "check_name": "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Static analysis (Dockerfile)",
+                        "run": "docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n",
+                        "__startline__": 23,
+                        "__endline__": 27
+                    }
+                },
+                "code_block": [
+                    [
+                        23,
+                        "      - name: Static analysis (Dockerfile)\n"
+                    ],
+                    [
+                        24,
+                        "        run: |\n"
+                    ],
+                    [
+                        25,
+                        "          docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < Dockerfile\n"
+                    ],
+                    [
+                        26,
+                        "\n"
+                    ],
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    23,
+                    28
+                ],
+                "resource": "jobs(checks).steps[4](Static analysis (Dockerfile))",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.AllowUnsecureCommandsOnJob",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_1",
+                "bc_check_id": null,
+                "check_name": "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Static analysis (infrastructure, Checkov)",
+                        "run": "docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n  -d . --framework dockerfile,github_actions --compact --quiet\n",
+                        "__startline__": 27,
+                        "__endline__": 32
+                    }
+                },
+                "code_block": [
+                    [
+                        27,
+                        "      - name: Static analysis (infrastructure, Checkov)\n"
+                    ],
+                    [
+                        28,
+                        "        run: |\n"
+                    ],
+                    [
+                        29,
+                        "          docker run --rm -v \"${{ github.workspace }}:/work\" -w /work bridgecrew/checkov \\\n"
+                    ],
+                    [
+                        30,
+                        "            -d . --framework dockerfile,github_actions --compact --quiet\n"
+                    ],
+                    [
+                        31,
+                        "\n"
+                    ],
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    27,
+                    33
+                ],
+                "resource": "jobs(checks).steps[5](Static analysis (infrastructure, Checkov))",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.AllowUnsecureCommandsOnJob",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV_GHA_1",
+                "bc_check_id": null,
+                "check_name": "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables",
+                "check_result": {
+                    "result": "PASSED",
+                    "results_configuration": {
+                        "name": "Static analysis (Python, Bandit)",
+                        "run": "pip install bandit\nbandit -r . --severity-level high\n",
+                        "__startline__": 32,
+                        "__endline__": 36
+                    }
+                },
+                "code_block": [
+                    [
+                        32,
+                        "      - name: Static analysis (Python, Bandit)\n"
+                    ],
+                    [
+                        33,
+                        "        run: |\n"
+                    ],
+                    [
+                        34,
+                        "          pip install bandit\n"
+                    ],
+                    [
+                        35,
+                        "          bandit -r . --severity-level high\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    32,
+                    37
+                ],
+                "resource": "jobs(checks).steps[6](Static analysis (Python, Bandit))",
+                "evaluations": null,
+                "check_class": "checkov.github_actions.checks.job.AllowUnsecureCommandsOnJob",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    "checks"
+                ],
+                "workflow_name": "security"
+            },
+            {
+                "check_id": "CKV2_GHA_1",
+                "bc_check_id": null,
+                "check_name": "Ensure top-level permissions are not set to write-all",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "permissions"
+                    ]
+                },
+                "code_block": [
+                    [
+                        8,
+                        "  contents: read\n"
+                    ],
+                    [
+                        9,
+                        "\n"
+                    ],
+                    [
+                        10,
+                        "jobs:\n"
+                    ],
+                    [
+                        11,
+                        "  checks:\n"
+                    ]
+                ],
+                "file_path": "/.github/workflows/security.yml",
+                "file_abs_path": "/work/.github/workflows/security.yml",
+                "repo_file_path": "/.github/workflows/security.yml",
+                "file_line_range": [
+                    8,
+                    11
+                ],
+                "resource": "on(security)",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null,
+                "triggers": [
+                    [
+                        "pull_request"
+                    ]
+                ],
+                "job": [
+                    ""
+                ],
+                "workflow_name": "security"
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 32,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 0,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

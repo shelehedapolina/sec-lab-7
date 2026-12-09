@@ -1,0 +1,14 @@
+FROM python:latest
+
+ENV API_KEY=supersecret123
+
+WORKDIR /app
+
+ADD https://raw.githubusercontent.com/pallets/flask/main/setup.py /app/upstream_setup.py
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY . .
+
+CMD ["python", "app.py"]
